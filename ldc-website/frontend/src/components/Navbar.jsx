@@ -136,16 +136,8 @@ const Navbar = () => {
               ))}
             </ul>
 
-            {/* Right-aligned desktop actions */}
-            <div className="hidden shrink-0 items-center justify-self-end gap-3 lg:flex">
-              <Link
-                to="/UploadResume"
-                onClick={handleNavigate}
-                className="inline-flex min-h-11 items-center justify-center whitespace-nowrap border-2 border-[var(--mainmaroon)] px-3 text-xs font-extrabold uppercase tracking-[0.04em] text-[var(--mainmaroon)] transition-colors duration-200 hover:bg-[var(--mainmaroon)] hover:text-white xl:px-4"
-              >
-                Upload Resume
-              </Link>
-
+            {/* Right-aligned desktop action */}
+            <div className="hidden shrink-0 items-center justify-self-end lg:flex">
               <Link
                 to="/Register"
                 onClick={handleNavigate}
@@ -265,17 +257,9 @@ const Navbar = () => {
                 </nav>
               </div>
 
-              {/* Bottom actions */}
+              {/* Bottom action */}
               <div className="w-full shrink-0 border-t-2 border-black/15 px-6 py-6">
-                <div className="mx-auto grid w-full max-w-2xl grid-cols-2 gap-3">
-                  <Link
-                    to="/UploadResume"
-                    onClick={handleNavigate}
-                    className="flex min-h-14 items-center justify-center border-2 border-[var(--mainmaroon)] px-2 text-center text-xs font-extrabold uppercase tracking-[0.04em] text-[var(--mainmaroon)] transition-colors hover:bg-[var(--mainmaroon)] hover:text-white"
-                  >
-                    Upload Resume
-                  </Link>
-
+                <div className="mx-auto w-full max-w-2xl">
                   <Link
                     to="/Register"
                     onClick={handleNavigate}
