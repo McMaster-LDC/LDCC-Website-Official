@@ -1,4 +1,5 @@
 import { useId } from "react";
+import HalftoneBackground from "./HalftoneBackground";
 
 const StatusPage = ({ title, heading, description, children }) => {
   const headingId = useId();
@@ -14,13 +15,7 @@ const StatusPage = ({ title, heading, description, children }) => {
           aria-labelledby={headingId}
           className="relative isolate mt-6 grid min-h-[26rem] place-items-center overflow-hidden border-2 border-[#211a1b] bg-[var(--mainmaroon,#780031)] px-5 py-12 sm:mt-8 sm:px-10 sm:py-16"
         >
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 -z-10 opacity-60
-                       [background-image:radial-gradient(#211a1b_2px,transparent_2.5px)]
-                       [background-size:11px_11px]
-                       [mask-image:linear-gradient(120deg,#000,transparent_55%,#000)]"
-          />
+          <HalftoneBackground />
 
           <div className="relative w-full max-w-2xl border-2 border-[#211a1b] bg-[var(--mainbeige,#faf6eb)] px-4 py-8 text-center shadow-[6px_6px_0_#211a1b] sm:px-10 sm:py-12">
             <h2

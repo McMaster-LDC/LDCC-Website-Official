@@ -69,12 +69,13 @@ function MemberCard({ member, featured }) {
   const { name, position, programAndLevel, image, objectPosition } = member;
   const src = findPhoto(image);
   const portraitSize = featured ? "w-48 sm:w-52 xl:w-56" : "w-44 sm:w-48";
+  const portraitBackground = featured ? "bg-[var(--ldc-maroon)]" : "bg-purple-950";
   const layout = featured ? "lg:grid-cols-[minmax(0,.95fr)_minmax(0,1.05fr)] lg:grid-rows-1" : "";
 
   return (
     <article className={`group grid h-full min-w-0 grid-rows-[auto_1fr] overflow-hidden rounded-lg border-2
                          border-[var(--ldc-ink)] bg-white shadow-[4px_4px_0_var(--ldc-ink)] ${layout}`}>
-      <div className="relative isolate flex min-w-0 items-center justify-center bg-purple-950 px-3 py-5 sm:py-6">
+      <div className={`relative isolate flex min-w-0 items-center justify-center px-3 py-5 sm:py-6 ${portraitBackground}`}>
         <span
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 -z-10 opacity-30

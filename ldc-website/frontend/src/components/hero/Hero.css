@@ -78,3 +78,26 @@
     opacity: 1;
   }
 }
+
+@keyframes comic-cloud-pop {
+  0% {
+    opacity: 0;
+    scale: 0.55 0.42;
+  }
+
+  34% {
+    opacity: 1;
+  }
+
+  52% {
+    scale: 1.035 1.14;
+  }
+
+  76% {
+    scale: 0.99 0.94;
+  }
+
+  100% {
+    scale: 1;
+  }
+}

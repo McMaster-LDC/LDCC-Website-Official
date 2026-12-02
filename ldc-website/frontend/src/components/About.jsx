@@ -335,7 +335,7 @@ export default function About() {
                 </div>
             </div>
 
-            <p className={`${gutter} relative isolate overflow-hidden bg-[#ab2035] py-7 text-white sm:py-10`}>
+            <p className={`${gutter} relative isolate overflow-hidden bg-purple-950 py-7 text-white sm:py-10`}>
                 <span
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-y-0 right-0 -z-10 w-1/3 opacity-20
