@@ -6,7 +6,6 @@ const TeamPage = () => {
     return (
         <>
             <Team />
-            
             <Footer />
         </>
     )
