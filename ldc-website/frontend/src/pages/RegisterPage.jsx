@@ -1,11 +1,15 @@
-import Register from "../components/Register"
+import ComingSoon from "../components/ComingSoon"
 import Footer from "../components/Footer"
 
 
 const RegisterPage = () => {
     return (
         <>
-            <ComingSoon />
+            <ComingSoon
+                title="Register"
+                description="Conference registration will open soon."
+                message="Check back soon for updates!"
+            />
 
             <Footer />
         </>

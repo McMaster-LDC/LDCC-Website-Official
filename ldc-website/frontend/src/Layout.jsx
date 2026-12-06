@@ -7,7 +7,7 @@ const Layout = () => {
     return (
         <>
             <Navbar />
-            <main key={location.pathname} className="page-enter">
+            <main key={location.pathname} className="page-shell">
                 <Outlet />
             </main>
         </>

@@ -1,91 +1,73 @@
-import { FaFacebook } from "react-icons/fa";
-import { FaLinkedin } from "react-icons/fa";
-import { FaInstagram } from "react-icons/fa";
+import { FaInstagram, FaLinkedin } from "react-icons/fa";
 import { MdEmail } from "react-icons/md";
-import { Link } from 'react-router-dom';
-const Logo = '/2026-logo.png';
+import { Link } from "react-router-dom";
+import Logo from "../assets/2026-icon.png";
 
-const Footer = () => {
+const navLinks = [
+  { title: "About", path: "/About" },
+  { title: "Agenda", path: "/404" },
+  { title: "Sponsors", path: "/404" },
+  { title: "Team", path: "/Team" },
+  { title: "FAQ", path: "/FAQ" },
+];
 
-    const Links = [
-        {
-            name: 'Instagram',
-            url: 'https://www.instagram.com/ldc_maceng/'
-        },
-        {
-            name: 'Linkedin',
-            url: 'https://www.linkedin.com/in/mcmaster-engineering-leadership-development-conference-9169aa29b/?originalSubdomain=ca'
-        },
-        {
-            name: 'Email',
-            url: 'mailto:ldcc@macengsociety.ca'
-        }
-    ];
+const contactLinks = [
+  { label: "Instagram", href: "https://www.instagram.com/ldc_maceng/", Icon: FaInstagram, external: true },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/mcmaster-engineering-leadership-development-conference-9169aa29b/?originalSubdomain=ca",
+    Icon: FaLinkedin,
+    external: true,
+  },
+  { label: "Email", href: "mailto:ldcc@macengsociety.ca", Icon: MdEmail },
+];
 
-    const navLinks = [
-        { 
-            title: 'About', 
-            path: '/About' 
-        },
-        { 
-            title: 'Agenda', 
-            path: '/Agenda' 
-        },
-        // { 
-        //     title: 'Speakers', 
-        //     path: '/404' 
-        // },
-        { 
-            title: 'Sponsors', 
-            path: '/Sponsors' 
-        },
-        { 
-            title: 'Team', 
-            path: '/Team' 
-        },
-        { 
-            title: 'FAQ', 
-            path: '/FAQ' 
-        },
-    ]
+const focusRing =
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--footer-maroon)]";
 
-
-    return(
-        <footer className="p-10 bg-orange-50 flex flex-col items-center justify-center text-center px-5 shadow-inner" style={{boxShadow: '0 -4px 6px -1px rgb(0 0 0 / 0.1), 0 -2px 4px -2px rgb(0 0 0 / 0.1)' }} >
-            <Link to={'/'}><img src={Logo} alt="logo" className="w-16 h-18 select-none cursor-pointer" onClick={() => window.scrollTo(0, 0)}/></Link>
-                            
-            <div className='flex text-center items-center justify-center mt-4 md:gap-1 px-5'>
-                    {Links.map((link, index) => (
-                        <a
-                            key={index}
-                            className="p-2 rounded-full text-lg md:text-xl cursor-pointer hover:bg-purple-100 transition"
-                            href={link.url}
-                            target="_blank"
-                        >
-                            {link.name === 'Facebook' && <FaFacebook />}
-                            {link.name === 'Instagram' && <FaInstagram />}
-                            {link.name === 'Linkedin' && <FaLinkedin />}
-                            {link.name === 'Email' && <MdEmail />}
-                        </a>
-                    ))}
-                </div> 
-
-                <div className='flex md:gap-6 gap-2 py-4 md:text-sm lg:text-md text-xs font-semibold items-center'>
-                    {navLinks.map((navLinks, index) => (
-                        <Link to={navLinks.path} key={index} className="transition hover:text-red-900" onClick={() => window.scrollTo(0, 0)}>
-                            <button className=''>{navLinks.title}</button>
-                        </Link>
-
-                    ))}
-                </div>
-
-                <a className='font-normal md:text-sm text-xs underline' href='mailto:ldcc@macengsociety.ca'>Become a sponsor!</a>
-
-                <p className="text-xs pt-4">Copyright @ {new Date().getFullYear()} Leadership Development Conference</p>
-                {/* <p className="text-xs pt-2">Handmade with ❤ using React + Vite & Tailwind</p> */}
-        </footer>
-    )
-
+function scrollToTop() {
+  window.scrollTo(0, 0);
 }
+
+const Footer = () => (
+  <footer className="flex flex-col items-center bg-[var(--mainbeige,#faf6eb)] px-5 py-10 text-center
+                     font-['Moderustic',system-ui,sans-serif] text-[var(--footer-maroon)]
+                     shadow-[0_-2px_6px_rgb(0_0_0/0.08)] [--footer-maroon:var(--mainmaroon,#780031)]">
+    <Link to="/" aria-label="Leadership Development Conference home" onClick={scrollToTop} className={focusRing}>
+      <img src={Logo} alt="" className="h-[4.5rem] w-16 select-none object-contain" />
+    </Link>
+
+    <nav aria-label="Social and contact links" className="mt-4 flex items-center justify-center gap-1">
+      {contactLinks.map(({ label, href, Icon, external }) => (
+        <a
+          key={label}
+          href={href}
+          target={external ? "_blank" : undefined}
+          rel={external ? "noopener noreferrer" : undefined}
+          aria-label={label}
+          className={`${focusRing} grid h-11 w-11 place-items-center rounded-full text-xl
+                      hover:bg-black/5 motion-safe:transition-colors`}
+        >
+          <Icon aria-hidden="true" />
+        </a>
+      ))}
+    </nav>
+
+    <nav aria-label="Footer navigation">
+      <ul className="flex list-none flex-wrap items-center justify-center gap-x-3 gap-y-2 py-4
+                     text-xs font-semibold sm:gap-x-6 sm:text-sm">
+        {navLinks.map(({ title, path }) => (
+          <li key={title}>
+            <Link to={path} onClick={scrollToTop} className={`${focusRing} underline-offset-4 hover:underline`}>
+              {title}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    
+    <p className="pt-4 text-xs">© {new Date().getFullYear()} Leadership Development Conference</p>
+  </footer>
+);
 
 export default Footer;
